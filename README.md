@@ -14,6 +14,19 @@ one display).
 
 ## Install
 
+### Download
+
+1. Download `Mission-Control-Rename-<version>.zip` from
+   [Releases](https://github.com/PirouzSR/mission-control-rename/releases/latest),
+   unzip it, and move **Mission Control Rename** to Applications.
+2. Open it. The app isn't notarized by Apple, so macOS blocks it the first time. Go to
+   System Settings › Privacy & Security, scroll down, and click **Open Anyway** next to
+   the message about Mission Control Rename. Or run
+   `xattr -dr com.apple.quarantine "/Applications/Mission Control Rename.app"` in
+   Terminal before opening it.
+
+### Build from source
+
 You need Xcode or the Xcode Command Line Tools (Swift 5.9 or later).
 
 ```sh
@@ -64,9 +77,9 @@ desktop starts as plain "Desktop N".
   tree and the window server's list of Spaces (read-only). A macOS update could break
   either. When something doesn't add up, the app does nothing and Mission Control
   stays stock.
-- **Ad-hoc signed.** `scripts/build-app.sh` signs the app for your own Mac only. To
-  sign with a Developer ID, run `SIGN_IDENTITY="Developer ID Application: …"
-  scripts/build-app.sh`.
+- **Not notarized.** Releases are ad-hoc signed, so macOS asks you to approve the app
+  once (see Download). To sign your own build with a Developer ID, run
+  `SIGN_IDENTITY="Developer ID Application: …" scripts/build-app.sh`.
 
 ## How it works
 
